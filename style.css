@@ -113,9 +113,11 @@ strong { font-weight: 600; color: var(--charcoal); }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
 .logo {
+  display: inline-flex; align-items: center;
   font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem; letter-spacing: 0.2px;
   color: var(--navy); text-decoration: none;
 }
+.logo-mark { width: 40px; height: 40px; flex-shrink: 0; margin-right: 10px; }
 .logo span { color: var(--gold-text); }
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a:not(.btn-wa) {
@@ -546,7 +548,12 @@ strong { font-weight: 600; color: var(--charcoal); }
 .footer-grid a { display: inline-flex; align-items: center; gap: 10px; color: var(--navy-muted); text-decoration: none; font-size: 0.9rem; transition: color var(--transition-fast); }
 .footer-grid a:hover { color: var(--gold-on-navy); }
 .footer-main .icon { color: var(--gold-on-navy); }
-.footer-main .logo { display: inline; color: var(--white); }
+.footer-main .logo { display: inline-flex; gap: 0; color: var(--white); }
+/* The logo is drawn for light backgrounds, so on navy it sits on a small white tile */
+.footer-main .logo-mark {
+  width: 34px; height: 34px; padding: 3px; margin-right: 10px;
+  background: var(--white); border-radius: 8px;
+}
 .footer-main .btn .icon { color: currentColor; }
 .footer-main .logo span { color: var(--gold-on-navy); }
 .footer-brand p { font-size: 0.9rem; margin-top: 10px; }
