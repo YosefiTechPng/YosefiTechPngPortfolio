@@ -27,7 +27,8 @@
   --input-border: #8392AD;   /* form field outlines (3:1 non-text contrast) */
   --placeholder: #66728B;
   --error: #B42318;
-  --whatsapp: #25D366;
+  --whatsapp: #25D366;       /* WhatsApp brand green — its logo may only be green, white or black */
+  --whatsapp-hover: #1EBE5A;
 
   /* Semantic aliases */
   --bg: var(--white);
@@ -101,7 +102,6 @@ strong { font-weight: 600; color: var(--charcoal); }
   flex-shrink: 0; display: inline-block; vertical-align: middle;
   color: var(--blue);
 }
-.icon-brand { fill: currentColor; }
 
 /* Navbar */
 .navbar {
@@ -393,7 +393,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 }
 .logo-placeholder[title]:hover { border-color: var(--blue); color: var(--blue-text); }
 
-/* WhatsApp button — white with blue hairline, blue WhatsApp glyph */
+/* WhatsApp button — white with blue hairline, official WhatsApp logo in brand green */
 .btn-wa {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   background: var(--white); color: var(--navy);
@@ -408,34 +408,31 @@ strong { font-weight: 600; color: var(--charcoal); }
   transform: translateY(-1px); box-shadow: 0 10px 24px rgba(17, 72, 192, 0.18);
 }
 .btn-wa::before {
-  content: ''; width: var(--icon-size); height: var(--icon-size); flex-shrink: 0;
-  background: var(--blue);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M19.11 17.27c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM16.04 5.33c-5.91 0-10.71 4.8-10.71 10.71 0 1.89.5 3.74 1.44 5.37L5.34 26.67l5.42-1.42a10.66 10.66 0 0 0 5.28 1.39h.01c5.91 0 10.71-4.8 10.71-10.71S21.95 5.33 16.04 5.33zm0 19.62h-.01a8.9 8.9 0 0 1-4.54-1.24l-.33-.19-3.22.84.86-3.13-.21-.33a8.86 8.86 0 0 1-1.36-4.73c0-4.9 3.99-8.89 8.9-8.89 2.37 0 4.61.93 6.29 2.61a8.83 8.83 0 0 1 2.6 6.29c0 4.9-3.99 8.89-8.88 8.89z'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M19.11 17.27c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM16.04 5.33c-5.91 0-10.71 4.8-10.71 10.71 0 1.89.5 3.74 1.44 5.37L5.34 26.67l5.42-1.42a10.66 10.66 0 0 0 5.28 1.39h.01c5.91 0 10.71-4.8 10.71-10.71S21.95 5.33 16.04 5.33zm0 19.62h-.01a8.9 8.9 0 0 1-4.54-1.24l-.33-.19-3.22.84.86-3.13-.21-.33a8.86 8.86 0 0 1-1.36-4.73c0-4.9 3.99-8.89 8.9-8.89 2.37 0 4.61.93 6.29 2.61a8.83 8.83 0 0 1 2.6 6.29c0 4.9-3.99 8.89-8.88 8.89z'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: ''; width: 20px; height: 20px; flex-shrink: 0;
+  background: var(--whatsapp);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Floating WhatsApp button — navy disc, blue ring */
+/* Floating WhatsApp button — WhatsApp-green disc with the white logo */
 .wa-float {
   position: fixed; bottom: 22px; right: 22px; z-index: 100;
-  background: var(--navy); color: var(--white);
+  background: var(--whatsapp); color: var(--white);
   width: 58px; height: 58px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 1px var(--blue), 0 10px 26px rgba(6, 22, 70, 0.28);
-  text-decoration: none; overflow: hidden;
-  transition: width var(--transition-med), transform var(--transition-med), box-shadow var(--transition-med);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35), 0 2px 6px rgba(6, 22, 70, 0.18);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform var(--transition-med), box-shadow var(--transition-med);
 }
 .wa-float svg { flex-shrink: 0; }
-.wa-float span {
-  display: none; font-weight: 600; margin-left: 8px; font-size: 0.93rem; letter-spacing: 0.3px;
-}
 .wa-float:hover {
-  width: 128px; transform: translateY(-2px);
-  box-shadow: 0 0 0 1px var(--blue), 0 14px 32px rgba(6, 22, 70, 0.32);
+  background: var(--whatsapp-hover); transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 3px 8px rgba(6, 22, 70, 0.2);
 }
-.wa-float:hover span { display: inline; }
+.wa-float:focus-visible { outline-color: var(--navy); }
 @media (max-width: 640px) {
   .wa-float { width: 54px; height: 54px; bottom: 16px; right: 16px; }
-  .wa-float:hover { width: 54px; } .wa-float:hover span { display: none; }
+  .wa-float svg { width: 28px; height: 28px; }
 }
 
 /* Pricing cards */
@@ -666,3 +663,9 @@ strong { font-weight: 600; color: var(--charcoal); }
 }
 .form-row.invalid input, .form-row.invalid select, .form-row.invalid textarea { border-color: var(--error); }
 .form-row.invalid .form-error { display: block; }
+
+/* WhatsApp logo (inline SVGs): official mark in brand green; white on filled buttons.
+   It fills its whole viewBox, so a 1px inset keeps it optically in line with the stroke icons. */
+svg.icon.icon-wa { color: var(--whatsapp); padding: 1px; }
+.btn-primary svg.icon.icon-wa { color: currentColor; }
+.contact-card h3 svg.icon.icon-wa { width: 28px; height: 28px; }
