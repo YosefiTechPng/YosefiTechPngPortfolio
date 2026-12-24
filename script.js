@@ -22,7 +22,7 @@ window.YTP_WHATSAPP = {
 // ============================================================
 window.YTP_SOCIALS = {
 
-  facebook: '',
+  facebook: 'https://www.facebook.com/1514432245088984',
   instagram: '',
   linkedin: '',
 
@@ -92,6 +92,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealEls.forEach(el => observer.observe(el));
   
+  // Project animations: play only while on screen, with a pause button.
+  // They wait for a tap if the visitor prefers less motion or is saving data.
+  const holdDemos = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    !!(navigator.connection && navigator.connection.saveData);
+
+  const demoObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      const video = entry.target;
+
+      if (!entry.isIntersecting) {
+
+        video.pause();
+
+      } else if (video.dataset.hold !== 'true') {
+
+        video.play().catch(() => {});
+
+      }
+
+    });
+
+  }, { threshold: 0.35 });
+
+  document.querySelectorAll('.project-demo').forEach(demo => {
+
+    const video = demo.querySelector('video');
+    const button = demo.querySelector('.demo-toggle');
+
+    video.muted = true;
+    video.dataset.hold = String(holdDemos);
+
+    const showState = () => {
+      demo.classList.toggle('playing', !video.paused);
+      button.setAttribute('aria-label', video.paused ? 'Play animation' : 'Pause animation');
+    };
+
+    video.addEventListener('play', showState);
+    video.addEventListener('pause', showState);
+
+    button.addEventListener('click', () => {
+
+      if (video.paused) {
+        video.dataset.hold = 'false';
+        video.play().catch(() => {});
+      } else {
+        video.dataset.hold = 'true';
+        video.pause();
+      }
+
+    });
+
+    demoObserver.observe(video);
+
+  });
+
   // Footer year
   document.querySelectorAll('#year, .js-year').forEach(el => {
 
