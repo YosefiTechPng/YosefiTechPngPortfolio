@@ -170,7 +170,7 @@ const contactForm = document.getElementById("contactForm");
 if (contactForm) {
 
   // Pre-select the service dropdown from ?service= or ?plan= links
-  // (used by the Pricing and Services page CTA buttons).
+  // (used by the Packages and Services page CTA buttons).
   const params = new URLSearchParams(window.location.search);
   const preset = params.get('service') || params.get('plan');
 
@@ -180,10 +180,21 @@ if (contactForm) {
     const normalized = preset.replace(/\+/g, ' ').trim().toLowerCase();
 
     const match = Array.from(serviceField.options).find(opt =>
-      opt.value.toLowerCase().includes(normalized) || normalized.includes(opt.value.toLowerCase())
+      opt.value && (opt.value.toLowerCase().includes(normalized) || normalized.includes(opt.value.toLowerCase()))
     );
 
     if (match) match.selected = true;
+
+  }
+
+  // Quote requests from the Packages page: start the message with the package name
+  const plan = params.get('plan');
+
+  if (['Starter', 'Business', 'Premium'].includes(plan)) {
+
+    const detailsField = document.getElementById('details');
+
+    if (!detailsField.value) detailsField.value = `I'd like a quote for the ${plan} Website package.\n\n`;
 
   }
 

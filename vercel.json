@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/pricing.html", "destination": "/packages.html", "permanent": false }
+  ]
+}

@@ -376,7 +376,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 }
 
 /* ============================================
-   Extensions: WhatsApp, pricing, forms,
+   Extensions: WhatsApp, packages, forms,
    footer additions
 ============================================ */
 
@@ -435,59 +435,58 @@ strong { font-weight: 600; color: var(--charcoal); }
   .wa-float svg { width: 28px; height: 28px; }
 }
 
-/* Pricing cards */
-.pricing-grid {
+/* Package cards */
+.package-grid {
   display: grid; gap: 26px;
   grid-template-columns: repeat(3, 1fr);
 }
-.price-card {
+.package-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 40px 30px 32px;
   display: flex; flex-direction: column; position: relative;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med);
 }
-.price-card:hover { transform: translateY(-3px); border-color: var(--blue-soft); box-shadow: var(--shadow); }
-.price-card.featured {
+.package-card:hover { transform: translateY(-3px); border-color: var(--blue-soft); box-shadow: var(--shadow); }
+.package-card.featured {
   border-color: var(--blue);
   box-shadow: 0 0 0 1px var(--blue), var(--shadow);
 }
-.price-card .badge {
+.package-card .badge {
   position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
   background: var(--blue); color: var(--white); font-size: 0.7rem; font-weight: 600;
   padding: 5px 16px; border-radius: 999px; letter-spacing: 1.4px; text-transform: uppercase;
   white-space: nowrap;
 }
-.price-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; margin-bottom: 6px; }
-.price-card .price {
-  font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; font-variant-numeric: lining-nums;
-  color: var(--blue-text);
-  margin: 8px 0 20px; padding-bottom: 20px; border-bottom: 1px solid var(--blue-soft);
+.package-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; margin-bottom: 6px; }
+.package-card .package-for {
+  color: var(--muted); font-size: 0.98rem;
+  margin: 6px 0 20px; padding-bottom: 20px; border-bottom: 1px solid var(--blue-soft);
 }
-.price-card ul { list-style: none; margin: 0 0 28px; flex: 1; }
-.price-card ul li {
+.package-card ul { list-style: none; margin: 0 0 28px; flex: 1; }
+.package-card ul li {
   display: flex; align-items: flex-start; gap: 12px;
   padding: 9px 0; color: var(--muted); font-size: 0.93rem;
   border-bottom: 1px solid var(--border);
 }
-.price-card ul li:last-child { border-bottom: none; }
-.price-card ul li::before {
+.package-card ul li:last-child { border-bottom: none; }
+.package-card ul li::before {
   content: ''; width: var(--icon-size); height: var(--icon-size); flex-shrink: 0;
   background: var(--blue);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.price-card .price-cta { display: flex; flex-direction: column; gap: 10px; }
-.price-note {
+.package-card .package-cta { display: flex; flex-direction: column; gap: 10px; }
+.package-note {
   margin-top: 48px; padding: 30px; background: var(--ivory);
   border: 1px solid var(--blue-soft); border-radius: var(--radius);
 }
-.price-note h3 { margin-bottom: 12px; }
-.price-note ul { list-style: none; }
-.price-note li { padding: 5px 0; color: var(--muted); }
-.price-note li::before { content: '•'; color: var(--blue); font-weight: 700; margin-right: 10px; }
+.package-note h3 { margin-bottom: 12px; }
+.package-note ul { list-style: none; }
+.package-note li { padding: 5px 0; color: var(--muted); }
+.package-note li::before { content: '•'; color: var(--blue); font-weight: 700; margin-right: 10px; }
 
-@media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; gap: 34px; } }
+@media (max-width: 900px) { .package-grid { grid-template-columns: 1fr; gap: 34px; } }
 
 /* Service card */
 .service-card { display: flex; flex-direction: column; }
@@ -591,7 +590,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 
 /* ============================================
    Homepage additions: services, portfolio,
-   how-it-works, why-us, pricing teaser,
+   how-it-works, why-us, packages teaser,
    testimonials, final CTA banner
 ============================================ */
 
@@ -608,16 +607,18 @@ strong { font-weight: 600; color: var(--charcoal); }
   padding: 4px 11px; border-radius: 999px;
 }
 
-/* Pricing teaser */
-.pricing-teaser {
+/* Packages teaser */
+.packages-teaser {
   text-align: center; padding: 60px 32px; border-radius: var(--radius);
   background: radial-gradient(600px 240px at 50% 0%, rgba(31, 111, 224, 0.12), transparent 70%), var(--ivory);
   border: 1px solid var(--blue-soft);
 }
-.pricing-teaser h2 { margin-bottom: 10px; }
-.pricing-teaser .section-title::after,
+.packages-teaser h2 { margin-bottom: 10px; }
+.packages-teaser .section-title::after,
 .cta-banner h2::after { margin-left: auto; margin-right: auto; }
-.pricing-teaser p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+.packages-teaser p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+.packages-teaser .teaser-link { margin: 20px auto 0; }
+.packages-teaser .teaser-link a { color: var(--blue-text); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Testimonials */
 .testimonial-card {
